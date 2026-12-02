@@ -60,3 +60,10 @@ records to be accepted as well, use a level above CRITICAL as the upper bound
 The filter validates that `min_level < max_level` at construction time.  Passing
 equal bounds raises `ValueError`, because an empty interval would silently drop
 every record and is almost always a configuration mistake.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
